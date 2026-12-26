@@ -765,6 +765,150 @@ html[data-theme="dark"] .kpi.dark{border:1px solid rgba(255,123,85,.38)}
 /* toast never blocks clicks on the page (only its action button receives clicks) */
 .toast{pointer-events:none}
 .toast button{pointer-events:auto}
+
+/* ---------- v4 additions : 요일·시간대 피크 히트맵 (탭 5) ---------- */
+:root{
+  --hm-1:#E9EEF3;--hm-1i:#3B4A57;
+  --hm-2:#D2DDE7;--hm-2i:#2C3E4F;
+  --hm-3:#B2C6D6;--hm-3i:#1E3143;
+  --hm-4:#88A5BC;--hm-4i:#11212F;
+  --hm-5:#152A42;--hm-5i:#F2F7FB;
+  --hm-hot:#C94B25;--hm-line:rgba(20,40,70,.13);
+}
+html[data-theme="dark"]{
+  --hm-1:#202C3A;--hm-1i:#8FA4B8;
+  --hm-2:#2A3D51;--hm-2i:#BCD0E0;
+  --hm-3:#3B5872;--hm-3i:#DDEAF4;
+  --hm-4:#5C82A2;--hm-4i:#F4F9FC;
+  --hm-5:#A9C9E0;--hm-5i:#0C1A28;
+  --hm-hot:#FF9B7A;--hm-line:rgba(240,246,255,.14);
+}
+.tab-txt b .tshort{display:none}
+.hm-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 15px;box-shadow:var(--shadow-sm);min-width:0}
+.hm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.hm-title{min-width:0;flex:1 1 300px}
+.hm-kicker{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--hm-hot);margin-bottom:6px}
+.hm-kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--hm-hot);flex:none}
+.hm-title h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.22;word-break:keep-all}
+.hm-title p{margin:5px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
+.hm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.hm-wage-chip{height:36px;border-radius:999px;border:1px solid var(--line);background:var(--field-2);color:var(--ink-2);font-size:11.5px;font-weight:700;padding:0 12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hm-wage-chip b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.hm-wage-chip i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block;flex:none}
+.hm-png-btn{height:36px;font-size:12px;padding:0 14px;gap:6px}
+.hm-png-btn svg{width:14px;height:14px;display:block}
+.hm-modes{display:inline-flex;background:var(--field-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;max-width:100%;margin-bottom:14px}
+.hm-mode{height:36px;border:0;background:transparent;border-radius:10px;padding:0 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:5px;transition:background .16s,color .16s,box-shadow .16s}
+.hm-mode small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.hm-mode:hover{color:var(--ink)}
+.hm-mode[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:0 6px 14px rgba(12,18,32,.16)}
+.hm-mode[aria-selected="true"] small{color:rgba(255,255,255,.62)}
+html[data-theme="dark"] .hm-mode[aria-selected="true"]{background:#F2F4F8;color:#0C1220}
+html[data-theme="dark"] .hm-mode[aria-selected="true"] small{color:rgba(12,18,32,.55)}
+.hm-board{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:6px}
+.hm-corner{display:flex;align-items:flex-end;justify-content:flex-end;padding:0 4px 3px 0;font-size:10px;font-weight:700;color:var(--faint);letter-spacing:.04em}
+.hm-day{height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--muted)}
+.hm-day.wknd{color:var(--accent)}
+.hm-hour{display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.hm-hour .hr-s{display:none}
+.hm-tile{position:relative;height:38px;border:0;border-radius:11px;min-width:0;padding:0 2px;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;transition:transform .12s,box-shadow .12s;box-shadow:inset 0 0 0 1px var(--hm-line);-webkit-appearance:none;appearance:none}
+.hm-tile .v{font-size:21px;font-weight:800;line-height:1;letter-spacing:-.045em}
+.hm-tile .u{font-size:10.5px;font-weight:700;line-height:1;opacity:.82;letter-spacing:-.01em}
+.hm-tile.eff .v{font-size:17px;letter-spacing:-.05em}
+.hm-tile.lv1{background:var(--hm-1);color:var(--hm-1i)}
+.hm-tile.lv2{background:var(--hm-2);color:var(--hm-2i)}
+.hm-tile.lv3{background:var(--hm-3);color:var(--hm-3i)}
+.hm-tile.lv4{background:var(--hm-4);color:var(--hm-4i)}
+.hm-tile.lv5{background:var(--hm-5);color:var(--hm-5i)}
+.hm-tile:hover{transform:translateY(-1px);z-index:2;box-shadow:0 6px 14px rgba(15,32,64,.22),inset 0 0 0 1px rgba(255,255,255,.08)}
+.hm-tile.sel{z-index:2;box-shadow:0 0 0 2.5px var(--accent),0 8px 18px rgba(232,85,45,.22)}
+.hm-tile .flag{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px rgba(232,85,45,.22)}
+.hm-hint{margin-top:12px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);padding:10px 13px;border:1px dashed var(--line-2);border-radius:13px;background:var(--field-2);line-height:1.45;word-break:keep-all}
+.hm-hint svg{width:14px;height:14px;color:var(--accent);flex:none;display:block}
+.hm-hint b{color:var(--ink-2);font-weight:700}
+.hm-detail{margin-top:12px;background:var(--field-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px 13px;animation:hmFade .2s ease}
+@keyframes hmFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hm-d-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hm-d-name{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hm-d-sub{font-size:11.5px;font-weight:600;color:var(--muted)}
+.hm-d-badge{margin-left:auto;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.hm-d-badge.peak{background:var(--accent);color:#fff}
+.hm-d-badge.semi{background:var(--hm-3);color:var(--hm-3i)}
+.hm-d-badge.calm{background:var(--card-2);color:var(--muted)}
+.hm-d-x{width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;background:var(--card);border:1px solid var(--line-2);color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;padding:0;line-height:1}
+.hm-d-x:hover{background:var(--accent);color:#fff;border-color:transparent}
+.hm-d-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px}
+.hm-d-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}
+.hm-d-stat.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.hm-d-stat span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-d-stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-d-stat em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.hm-d-tips{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.hm-d-tips li{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.hm-d-tips li b{flex:none;color:var(--hm-hot);font-weight:800;font-size:11.5px;padding-top:1px;letter-spacing:-.01em}
+.hm-foot{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:12px 26px;align-items:start;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.hm-legend{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hm-leg-t{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-leg-t small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.hm-leg-row{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-leg-row i{width:15px;height:15px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px var(--hm-line)}
+.hm-leg-row i.lv1{background:var(--hm-1)}
+.hm-leg-row i.lv2{background:var(--hm-2)}
+.hm-leg-row i.lv3{background:var(--hm-3)}
+.hm-leg-row i.lv4{background:var(--hm-4)}
+.hm-leg-row i.lv5{background:var(--hm-5)}
+.hm-summary{display:flex;flex-direction:column;gap:9px;min-width:0}
+.hm-sum-item{display:flex;flex-direction:column;gap:1px;text-align:left;width:100%;min-width:0;border:0;background:transparent;padding:0;font:inherit;letter-spacing:inherit;color:inherit}
+button.hm-sum-item{cursor:pointer}
+.hm-sum-lab{font-size:12.5px;font-weight:800;color:var(--hm-hot);letter-spacing:-.02em;line-height:1.25;display:flex;align-items:center;gap:4px}
+.hm-sum-val{font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.4;font-variant-numeric:tabular-nums;word-break:keep-all}
+button.hm-sum-item:hover .hm-sum-lab span{text-decoration:underline}
+.hm-note{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 16px;flex-wrap:wrap;margin:12px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.hm-note .wm{color:var(--faint);font-weight:700;white-space:nowrap;flex:none}
+@media (max-width:900px) and (min-width:721px){
+  .tab{padding:10px 8px;gap:6px}
+  .tab-txt b{font-size:13px}
+}
+@media (max-width:720px){
+  .tab-txt b .tlong{display:none}
+  .tab-txt b .tshort{display:inline}
+  .tab{padding:8px 3px}
+  .hm-card{padding:15px 12px 12px;border-radius:18px}
+  .hm-kicker{font-size:9.5px;letter-spacing:.14em;margin-bottom:5px}
+  .hm-title h2{font-size:18px}
+  .hm-title p{font-size:10.5px}
+  .hm-actions{width:100%}
+  .hm-wage-chip{height:30px;font-size:10.5px;padding:0 10px}
+  .hm-png-btn{height:32px;font-size:11.5px;flex:1;justify-content:center;padding:0 10px}
+  .hm-modes{display:flex;width:100%;margin-bottom:11px}
+  .hm-mode{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;font-size:11.5px;height:34px}
+  .hm-mode small{display:none}
+  .hm-board{grid-template-columns:24px repeat(7,minmax(0,1fr));gap:3px}
+  .hm-corner{font-size:8px;padding:0 2px 2px 0}
+  .hm-day{height:20px;font-size:10.5px}
+  .hm-hour{font-size:9.5px;padding-right:2px}
+  .hm-hour .hr-f{display:none}
+  .hm-hour .hr-s{display:inline}
+  .hm-tile{height:31px;border-radius:8px;gap:0;padding:0 1px}
+  .hm-tile .v{font-size:12px;letter-spacing:-.05em}
+  .hm-tile .u{display:none}
+  .hm-tile.eff .v{font-size:10px;letter-spacing:-.06em}
+  .hm-tile .flag{top:3px;right:4px;width:4px;height:4px}
+  .hm-hint{font-size:11px;padding:9px 10px;margin-top:10px}
+  .hm-detail{padding:12px 12px 12px;border-radius:14px}
+  .hm-d-name{font-size:15.5px}
+  .hm-d-sub{display:none}
+  .hm-d-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+  .hm-d-stat{padding:8px 9px}
+  .hm-d-stat b{font-size:15px}
+  .hm-d-stat em{font-size:10px}
+  .hm-d-tips li{font-size:11.5px}
+  .hm-foot{grid-template-columns:1fr;gap:12px}
+  .hm-leg-row{font-size:11.5px}
+  .hm-sum-lab{font-size:12px}
+  .hm-sum-val{font-size:11.5px}
+  .hm-note{flex-direction:column;gap:4px}
+}
 </style>
 </head>
 <body data-mode="all">
@@ -806,7 +950,7 @@ html[data-theme="dark"] .kpi.dark{border:1px solid rgba(255,123,85,.38)}
       <div class="app-title">
         <div class="eyebrow">ROCKET OFFICE · PAYROLL &amp; WORK CALENDAR</div>
         <h1 id="appTitle">인건비·근무달력 올인원 보드</h1>
-        <p class="lede">알바 시급 계산부터 정규직 <b>실수령액·사업주 총 인건비</b>, 매장 <b>급여대장</b>과 <b>월간 근무 달력·대타 교체</b>까지 — 2026년 요율로 한 화면에서 끝내는 소상공인 인건비 보드.</p>
+        <p class="lede">알바 시급 계산부터 정규직 <b>실수령액·사업주 총 인건비</b>, 매장 <b>급여대장</b>과 <b>월간 근무 달력·대타 교체</b>, 요일·시간대 <b>피크 히트맵</b>까지 — 2026년 요율로 한 화면에서 끝내는 소상공인 인건비 보드.</p>
       </div>
       <div class="head-side">
         <div class="mode-box">
@@ -836,6 +980,9 @@ html[data-theme="dark"] .kpi.dark{border:1px solid rgba(255,123,85,.38)}
       </button>
       <button class="tab" type="button" data-tab="calendar" id="tabBtnCalendar" role="tab" aria-selected="false" aria-controls="panel-calendar">
         <span class="tab-no">04</span><span class="tab-txt"><b>근무 달력</b><small>출근·주휴·대타 교체</small></span>
+      </button>
+      <button class="tab" type="button" data-tab="heatmap" id="tabBtnHeatmap" role="tab" aria-selected="false" aria-controls="panel-heatmap">
+        <span class="tab-no">05</span><span class="tab-txt"><b><span class="tlong">피크 히트맵</span><span class="tshort">히트맵</span></b><small>요일×시간대 알바·매출</small></span>
       </button>
     </div>
 
@@ -1218,6 +1365,41 @@ html[data-theme="dark"] .kpi.dark{border:1px solid rgba(255,123,85,.38)}
         <b>근무 달력에 표시할 직원이 없어요</b>
         <p>직원을 추가하거나 사업장 모드를 바꿔 보세요.</p>
         <button class="btn primary" type="button" id="calEmptyAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>직원 추가</button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5 : PEAK HEATMAP ================= -->
+    <section class="panel" id="panel-heatmap" role="tabpanel" aria-labelledby="tabBtnHeatmap">
+      <div class="hm-card" id="heatmapCard">
+        <div class="hm-head">
+          <div class="hm-title">
+            <div class="hm-kicker">PEAK HEATMAP · 요일 × 시간대</div>
+            <h2>요일·시간대 알바 매출 히트맵</h2>
+            <p>※ 체험 데모용 샘플 데이터(카페·외식업 평균 패턴) · 가상 매장 ‘로스터리 온’ · 영업 09:00~22:00 1시간 단위</p>
+          </div>
+          <div class="hm-actions">
+            <span class="hm-wage-chip" id="hmWageChip"><i></i>기준 시급 <b>10,320원</b> · 알바 시급 탭 연동</span>
+            <button class="btn primary hm-png-btn" type="button" id="hmPngBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>이미지 저장 (PNG)
+            </button>
+          </div>
+        </div>
+        <div class="hm-modes" id="hmModes" role="tablist" aria-label="히트맵 지표">
+          <button class="hm-mode" type="button" data-hm-mode="revenue" role="tab" aria-selected="true">예상 매출 <small>만원</small></button>
+          <button class="hm-mode" type="button" data-hm-mode="staff" role="tab" aria-selected="false">권장 인원 <small>명</small></button>
+          <button class="hm-mode" type="button" data-hm-mode="eff" role="tab" aria-selected="false">인건비 효율 <small>매출÷인건비 %</small></button>
+        </div>
+        <div class="hm-board" id="hmBoard" role="group" aria-label="요일·시간대 히트맵"></div>
+        <div class="hm-hint" id="hmHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>요일·시간대 셀을 클릭하면 <b>피크 여부 · 인건비 효율 · 실전 배치 팁</b>이 여기에 표시돼요.</span>
+        </div>
+        <div class="hm-detail" id="hmDetail" hidden aria-live="polite"></div>
+        <div class="hm-foot">
+          <div class="hm-legend" id="hmLegend" aria-label="5단계 범례"></div>
+          <div class="hm-summary" id="hmSummary" aria-label="3줄 요약"></div>
+        </div>
+        <p class="hm-note"><span>※ 체험 데모용 샘플 데이터(카페·외식업 평균 패턴) · 실제 매출·근무표가 아닙니다. 인건비 효율 = 시간당 예상 매출 ÷ (권장 인원 × 시급) × 100 · 주휴·4대보험 미포함 · 피크 = 최고 매출 시간대의 80% 이상, 준피크 = 55% 이상.</span><span class="wm">Made by 로켓 오피스</span></p>
       </div>
     </section>
 
@@ -2721,6 +2903,7 @@ function setTab(tab) {
   btns.forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
   if (tab !== 'calendar') closeDayPopover();
+  if (tab === 'heatmap') renderHeatmap();
 }
 function applyMode(mode, opts = {}) {
   if (!['all', 'hourly', 'salary'].includes(mode)) mode = 'all';
@@ -2837,6 +3020,466 @@ function renderLedgerBudgetOnly() {
   updateDash();
 }
 
+/* =====================================================================
+   TAB 5 — 요일·시간대 피크 히트맵 (체험 데모용 샘플 데이터)
+   ===================================================================== */
+const HM_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+const HM_DAYS_FULL = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+const HM_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+/* [요일][시간대 index] = [시간당 예상 매출(만원), 권장 알바 인원(명)] — 카페·외식업 평균 패턴 샘플 */
+const HM_SAMPLE = [
+  [[10,1],[14,2],[24,2],[40,4],[34,3],[20,2],[13,2],[15,2],[21,2],[33,3],[30,3],[20,2],[12,2],[8,1]],  /* 월 */
+  [[11,1],[15,2],[26,2],[42,4],[36,3],[22,2],[14,2],[16,2],[22,2],[35,3],[32,3],[22,2],[13,2],[9,2]],   /* 화 */
+  [[12,1],[16,2],[28,2],[44,4],[37,3],[23,2],[16,2],[18,2],[24,2],[37,3],[34,3],[23,2],[12,2],[10,1]],  /* 수 */
+  [[12,1],[17,2],[29,2],[46,4],[39,3],[24,2],[16,2],[19,2],[26,2],[39,3],[36,3],[25,2],[15,2],[10,1]],  /* 목 */
+  [[13,1],[18,2],[31,2],[49,4],[42,3],[26,2],[20,2],[22,2],[30,2],[46,3],[44,3],[32,2],[18,2],[13,1]],  /* 금 */
+  [[15,1],[30,2],[46,3],[68,4],[62,4],[52,3],[42,3],[38,3],[36,3],[52,3],[50,3],[34,3],[18,2],[10,1]],  /* 토 */
+  [[14,1],[28,2],[44,3],[64,4],[58,4],[48,3],[38,3],[33,3],[32,3],[44,3],[40,3],[28,2],[15,2],[9,1]]    /* 일 */
+];
+const HM = { mode: 'revenue', sel: null, data: null };
+const HM_MODE_LABEL = { revenue: '예상 매출', staff: '권장 인원', eff: '인건비 효율' };
+const HM_MODE_PILL = { revenue: '예상 매출 · 만원', staff: '권장 인원 · 명', eff: '인건비 효율 · 매출÷인건비 %' };
+
+function hmWage() { return Math.max(1, Math.round(Number(albaState.wage) || RATES.minWage)); }
+function hmWageMan() { return hmWage() / 10000; }
+function hmComma(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+function hmCostMan(cost) { return (Math.round(cost * 100) / 100).toLocaleString('ko-KR') + '만원'; }
+function hmPeakKor(p) { return p === 'peak' ? '피크' : p === 'semi' ? '준피크' : '여유'; }
+function hmUnit(mode) { return mode === 'revenue' ? '만' : mode === 'staff' ? '명' : '%'; }
+function hmValText(c, mode) {
+  if (mode === 'revenue') return String(c.rev);
+  if (mode === 'staff') return String(c.staff);
+  return hmComma(c.eff);
+}
+function hmData() {
+  const wageMan = hmWageMan();
+  let maxRev = 0;
+  HM_SAMPLE.forEach(row => row.forEach(c => { if (c[0] > maxRev) maxRev = c[0]; }));
+  const grid = HM_SAMPLE.map((row, d) => row.map((c, hi) => {
+    const rev = c[0], staff = c[1];
+    const cost = staff * wageMan;
+    const eff = cost > 0 ? (rev / cost) * 100 : 0;
+    const peak = rev >= maxRev * 0.8 ? 'peak' : rev >= maxRev * 0.55 ? 'semi' : 'calm';
+    return { d, hi, hour: HM_HOURS[hi], rev, staff, cost, eff, peak };
+  }));
+  return { grid, wageMan, maxRev, cells: grid.flat() };
+}
+function hmLevel(c, mode) {
+  if (mode === 'revenue') return c.rev >= 52 ? 5 : c.rev >= 38 ? 4 : c.rev >= 25 ? 3 : c.rev >= 15 ? 2 : 1;
+  if (mode === 'staff') return Math.min(5, Math.max(1, c.staff));
+  return c.eff >= 1500 ? 5 : c.eff >= 1200 ? 4 : c.eff >= 900 ? 3 : c.eff >= 600 ? 2 : 1;
+}
+function hmLegendData(mode) {
+  return {
+    revenue: { title: '예상 매출', sub: '시간당 · 만원', rows: ['15만원 미만', '15 ~ 25만원', '25 ~ 38만원', '38 ~ 52만원', '52만원 이상'] },
+    staff: { title: '권장 알바 인원', sub: '시간당 · 명', rows: ['1명', '2명', '3명', '4명', '5명 이상'] },
+    eff: { title: '인건비 효율', sub: '매출 ÷ 인건비 %', rows: ['600% 미만 · 인건비 주의', '600 ~ 900%', '900 ~ 1,200%', '1,200 ~ 1,500%', '1,500% 이상 · 고효율'] }
+  }[mode];
+}
+function hmLegendHTML(mode) {
+  const L = hmLegendData(mode);
+  return `<div class="hm-leg-t">${L.title} <small>${L.sub}</small></div>` +
+    L.rows.map((r, i) => `<div class="hm-leg-row"><i class="lv${i + 1}"></i><span>${r}</span></div>`).join('');
+}
+function hmSummaryItems(mode, D) {
+  const cells = D.cells;
+  const top = cells.reduce((a, b) => (b.rev > a.rev ? b : a));
+  const lowRev = cells.reduce((a, b) => (b.rev < a.rev ? b : a));
+  const lowEff = cells.filter(c => c.staff >= 2).reduce((a, b) => (b.eff < a.eff ? b : a));
+  const topEff = cells.reduce((a, b) => (b.eff > a.eff ? b : a));
+  const maxStaffN = Math.max.apply(null, cells.map(c => c.staff));
+  const maxStaff = cells.filter(c => c.staff === maxStaffN).reduce((a, b) => (b.rev > a.rev ? b : a));
+  const minStaff = cells.filter(c => c.staff === 1).reduce((a, b) => (b.eff > a.eff ? b : a));
+  const totalHours = cells.reduce((s, c) => s + c.staff, 0);
+  const totalCost = totalHours * D.wageMan;
+  const totalRev = cells.reduce((s, c) => s + c.rev, 0);
+  const afterEff = lowEff.rev / ((lowEff.staff - 1) * D.wageMan) * 100;
+  const nm = c => `${HM_DAYS[c.d]} ${pad2(c.hour)}:00`;
+  const saveVal = `${nm(lowEff)} · ${lowEff.staff}명→${lowEff.staff - 1}명 시 시간당 ${fmt(hmWage())}원 절감 (효율 ${Math.round(lowEff.eff)}%→${Math.round(afterEff)}%)`;
+  if (mode === 'revenue') return [
+    { c: top, lab: '최고 피크', val: `${nm(top)} · ${top.rev}만원 · 권장 ${top.staff}명 · 효율 ${hmComma(top.eff)}%` },
+    { c: lowRev, lab: '가장 여유로운 시간대', val: `${nm(lowRev)} · ${lowRev.rev}만원 · 권장 ${lowRev.staff}명` },
+    { c: lowEff, lab: '인건비 절감 포인트', val: saveVal }
+  ];
+  if (mode === 'staff') return [
+    { c: maxStaff, lab: '최다 배치 시간대', val: `${nm(maxStaff)} · ${maxStaff.staff}명 · ${maxStaff.rev}만원` },
+    { c: minStaff, lab: '최소 배치 시간대', val: `${nm(minStaff)} · ${minStaff.staff}명 · ${minStaff.rev}만원 · 효율 ${hmComma(minStaff.eff)}%` },
+    { c: lowEff, lab: '인건비 절감 포인트', val: saveVal }
+  ];
+  return [
+    { c: topEff, lab: '고효율 시간대', val: `${nm(topEff)} · ${hmComma(topEff.eff)}% · ${topEff.rev}만원 / ${topEff.staff}명` },
+    { c: lowEff, lab: '인건비 주의 시간대', val: `${nm(lowEff)} · ${hmComma(lowEff.eff)}% · ${lowEff.rev}만원 / ${lowEff.staff}명` },
+    { c: lowEff, lab: '인건비 절감 포인트', val: saveVal }
+  ];
+}
+function hmSummaryHTML(mode, D) {
+  return hmSummaryItems(mode, D).map(it => it.c
+    ? `<button type="button" class="hm-sum-item" data-hd="${it.c.d}" data-hh="${it.c.hi}"><span class="hm-sum-lab">${it.lab}</span><span class="hm-sum-val">${it.val}</span></button>`
+    : `<div class="hm-sum-item static"><span class="hm-sum-lab">${it.lab}</span><span class="hm-sum-val">${it.val}</span></div>`).join('');
+}
+function hmTips(c, D) {
+  const w = hmWage();
+  const out = [];
+  if (c.peak === 'peak') {
+    out.push(`피크 시간대예요. ${pad2(c.hour - 1)}:30에 1명 먼저 투입하고, 피크가 꺾이면 바로 인원을 줄여 마감 인건비를 아끼세요.`);
+  } else if (c.eff < 600 && c.staff >= 2) {
+    const after = c.rev / ((c.staff - 1) * D.wageMan) * 100;
+    out.push(`매출 대비 인원이 많아요. ${c.staff}명→${c.staff - 1}명으로 줄이면 시간당 ${fmt(w)}원을 아끼고 효율은 ${hmComma(after)}%까지 올라가요.`);
+  } else if (c.peak === 'semi') {
+    out.push('준피크 시간대예요. 30분 단위 탄력 근무로 피크 직전·직후만 인원을 붙여도 응대가 돼요.');
+  } else if (c.eff >= 1500) {
+    out.push('적은 인원으로 매출이 나오는 고효율 시간대예요. 대기·주문 지연이 보이면 1명 추가 배치를 검토하세요.');
+  } else {
+    out.push('여유 시간대예요. 최소 인원으로 운영하고 교대·휴게 시간을 이 시간대로 몰아 주세요.');
+  }
+  const h = c.hour, wknd = c.d >= 5;
+  if (wknd && h <= 13) out.push('주말 브런치 피크 — 11시 전에 홀·주방 인원을 미리 채워 두면 대기 이탈을 줄일 수 있어요.');
+  else if (wknd && h >= 17 && h <= 20) out.push('주말 저녁 피크 — 카운터 1명·홀 1명·주방 1명으로 역할을 나누면 같은 인원으로도 수월해요.');
+  else if (wknd && h >= 14 && h <= 16) out.push('주말 오후 시간대 — 14~16시는 3명 안팎으로 유지하고 16시 30분부터 저녁 피크 인원을 준비하세요.');
+  else if (h <= 10) out.push('오픈 준비 시간대 — 오픈 전 준비·청소를 1명으로 끝낼 수 있는지 확인해 보세요.');
+  else if (!wknd && h >= 11 && h <= 13) out.push('평일 점심 피크 — 12시~13시에 집중 배치하고 13시 30분부터 순차 철수하세요.');
+  else if (!wknd && h >= 14 && h <= 16) out.push('평일 오후 농한기 — 2명 이상 배치하면 인건비 부담이 커지는 시간대예요.');
+  else if (h >= 17 && h <= 20) out.push('저녁 피크 — 18시 전후 2~3명이 적정선이에요. 주문이 몰리면 카운터·홀 역할을 나누세요.');
+  else if (h >= 21) out.push('마감 시간대 — 1명 마감조로 정리·마감이 가능한지 체크해 보세요.');
+  else out.push('카운터와 홀 동선을 겹치지 않게 나누면 같은 인원으로도 더 여유롭게 돌아가요.');
+  return out.slice(0, 2);
+}
+function renderHmDetail(D) {
+  const box = $('#hmDetail'), hint = $('#hmHint');
+  if (!box) return;
+  if (!HM.sel) { box.hidden = true; box.innerHTML = ''; if (hint) hint.hidden = false; return; }
+  const c = D.grid[HM.sel.d] && D.grid[HM.sel.d][HM.sel.hi];
+  if (!c) { HM.sel = null; box.hidden = true; box.innerHTML = ''; if (hint) hint.hidden = false; return; }
+  if (hint) hint.hidden = true;
+  const badge = c.peak === 'peak' ? ['피크', 'peak', '매출 상위 구간 시간대'] : c.peak === 'semi' ? ['준피크', 'semi', '피크 직전·직후 시간대'] : ['여유', 'calm', '매출이 완만한 시간대'];
+  const effRate = c.eff > 0 ? 10000 / c.eff : 0;
+  const tips = hmTips(c, D);
+  const tipLab0 = (c.peak !== 'peak' && c.eff < 600 && c.staff >= 2) ? '절감 팁' : '배치 팁';
+  const onRev = HM.mode === 'revenue', onStaff = HM.mode === 'staff';
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="hm-d-top">
+      <span class="hm-d-name">${HM_DAYS_FULL[c.d]} ${pad2(c.hour)}:00 – ${pad2(c.hour + 1)}:00</span>
+      <span class="hm-d-sub">${badge[2]}</span>
+      <span class="hm-d-badge ${badge[1]}">${badge[0]}</span>
+      <button type="button" class="hm-d-x" id="hmDetailClose" aria-label="선택 해제">✕</button>
+    </div>
+    <div class="hm-d-stats">
+      <div class="hm-d-stat${onRev ? ' on' : ''}"><span>예상 매출</span><b>${c.rev}만원</b><em>시간당</em></div>
+      <div class="hm-d-stat${onStaff ? ' on' : ''}"><span>권장 알바</span><b>${c.staff}명</b><em>1시간 기준</em></div>
+      <div class="hm-d-stat"><span>시간당 인건비</span><b>${hmCostMan(c.cost)}</b><em>${c.staff}명 × ${fmt(hmWage())}원</em></div>
+      <div class="hm-d-stat${!onRev && !onStaff ? ' on' : ''}"><span>인건비 효율</span><b>${hmComma(c.eff)}%</b><em>인건비율 ${effRate.toFixed(1)}%</em></div>
+    </div>
+    <ul class="hm-d-tips">${tips.map((t, i) => `<li><b>${i === 0 ? tipLab0 : '배치 팁'}</b><span>${t}</span></li>`).join('')}</ul>`;
+}
+function renderHeatmap() {
+  const board = $('#hmBoard'); if (!board) return;
+  const D = hmData(); HM.data = D;
+  const mode = HM.mode;
+  const chip = $('#hmWageChip');
+  if (chip) chip.innerHTML = `<i></i>기준 시급 <b>${fmt(hmWage())}원</b> · 알바 시급 탭 연동`;
+  $$('#hmModes .hm-mode').forEach(b => {
+    const on = b.dataset.hmMode === mode;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const top = D.cells.find(c => c.rev === D.maxRev);
+  let html = '<div class="hm-corner" aria-hidden="true"><span>시간</span></div>';
+  HM_DAYS.forEach((dn, i) => { html += `<div class="hm-day${i >= 5 ? ' wknd' : ''}" role="columnheader">${dn}</div>`; });
+  HM_HOURS.forEach((h, hi) => {
+    html += `<div class="hm-hour" role="rowheader"><span class="hr-f">${pad2(h)}:00</span><span class="hr-s">${pad2(h)}</span></div>`;
+    HM_DAYS.forEach((dn, d) => {
+      const c = D.grid[d][hi];
+      const lv = hmLevel(c, mode);
+      const sel = !!(HM.sel && HM.sel.d === d && HM.sel.hi === hi);
+      const isTop = d === top.d && hi === top.hi;
+      const val = hmValText(c, mode), unit = hmUnit(mode);
+      const aria = `${HM_DAYS_FULL[d]} ${pad2(h)}시 — ${HM_MODE_LABEL[mode]} ${val}${unit === '만' ? '만원' : unit}, ${hmPeakKor(c.peak)}, 권장 ${c.staff}명, 효율 ${hmComma(c.eff)}%`;
+      html += `<button type="button" class="hm-tile lv${lv}${mode === 'eff' ? ' eff' : ''}${sel ? ' sel' : ''}${isTop ? ' top' : ''}" data-hd="${d}" data-hh="${hi}" aria-pressed="${sel}" aria-label="${aria}" title="${aria}">${isTop ? '<span class="flag" aria-hidden="true"></span>' : ''}<span class="v">${val}</span><span class="u">${unit}</span></button>`;
+    });
+  });
+  board.innerHTML = html;
+  const lg = $('#hmLegend'); if (lg) lg.innerHTML = hmLegendHTML(mode);
+  const sm = $('#hmSummary'); if (sm) sm.innerHTML = hmSummaryHTML(mode, D);
+  renderHmDetail(D);
+}
+function hmSelect(d, hi, toggle) {
+  if (toggle && HM.sel && HM.sel.d === d && HM.sel.hi === hi) HM.sel = null;
+  else HM.sel = { d, hi };
+  renderHeatmap();
+  if (HM.sel) {
+    const det = $('#hmDetail');
+    if (det && !det.hidden && det.scrollIntoView) { try { det.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  }
+}
+
+/* ---- 히트맵 → PNG (순수 Canvas 2D · 2× HiDPI · 외부 라이브러리 0) ---- */
+const HM_FF = '"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+function hmRR(g, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function hmFitFont(g, str, maxW, weight, size, floor) {
+  let s = size;
+  g.font = `${weight} ${s}px ${HM_FF}`;
+  while (s > (floor || 9) && g.measureText(str).width > maxW) {
+    s -= 0.5;
+    g.font = `${weight} ${s}px ${HM_FF}`;
+  }
+  return s;
+}
+function hmEnsureFonts(cb) {
+  try {
+    if (!document.fonts || !document.fonts.load) { cb(); return; }
+    Promise.all([
+      document.fonts.load('500 14px Pretendard', '로켓 오피스 히트맵 0123456789'),
+      document.fonts.load('600 14px Pretendard', '로켓 오피스 히트맵 0123456789'),
+      document.fonts.load('700 14px Pretendard', '로켓 오피스 히트맵 0123456789'),
+      document.fonts.load('800 30px Pretendard', '로켓 오피스 히트맵 0123456789')
+    ]).then(() => document.fonts.ready).then(() => cb(), () => cb());
+  } catch (e) { cb(); }
+}
+function hmCanvasColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n, fb) => { const x = cs.getPropertyValue(n).trim(); return x || fb; };
+  return {
+    bg: v('--card', '#FFFFFF'), bg2: v('--field-2', '#F7F8FB'),
+    ink: v('--ink', '#0C1220'), ink2: v('--ink-2', '#3D4860'),
+    muted: v('--muted', '#74809A'), faint: v('--faint', '#A1AABD'),
+    line2: v('--line-2', 'rgba(12,18,32,.16)'),
+    accent: v('--accent', '#E8552D'), accentOn: '#FFFFFF',
+    hot: v('--hm-hot', '#C94B25'),
+    lv: [v('--hm-1', '#E9EEF3'), v('--hm-2', '#D2DDE7'), v('--hm-3', '#B2C6D6'), v('--hm-4', '#88A5BC'), v('--hm-5', '#152A42')],
+    lvi: [v('--hm-1i', '#3B4A57'), v('--hm-2i', '#2C3E4F'), v('--hm-3i', '#1E3143'), v('--hm-4i', '#11212F'), v('--hm-5i', '#F2F7FB')]
+  };
+}
+function hmBuildCanvas() {
+  const D = hmData();
+  const mode = HM.mode;
+  const C = hmCanvasColors();
+  const F = (w, s) => `${w} ${s}px ${HM_FF}`;
+  const S = 2, W = 1200, P = 56;
+  const hourColW = 64, gap = 10, tileH = 46, dayH = 34, radius = 12;
+  const tileW = (W - P * 2 - hourColW - 7 * gap) / 7;
+  const gridX = P + hourColW;
+  const gridTop = P + 108;
+  const gridBottom = gridTop + dayH + HM_HOURS.length * tileH + (HM_HOURS.length - 1) * gap;
+  const sel = HM.sel ? D.grid[HM.sel.d] && D.grid[HM.sel.d][HM.sel.hi] : null;
+  const detTop = gridBottom + 22, detH = 178;
+  const footTop = sel ? detTop + detH + 26 : gridBottom + 26;
+  const footH = 172;
+  const noteY = footTop + footH + 30;
+  const H = noteY + 48;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * S; canvas.height = H * S;
+  const g = canvas.getContext('2d');
+  g.scale(S, S);
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+
+  /* header */
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = C.hot; g.font = F(800, 12.5);
+  g.fillText('ROCKET OFFICE · PEAK HEATMAP', P, P + 12);
+  g.fillStyle = C.ink; g.font = F(800, 34);
+  g.fillText('요일·시간대 알바 매출 히트맵', P, P + 50);
+  g.fillStyle = C.muted; g.font = F(600, 14.5);
+  g.fillText(`※ 체험 데모용 샘플 데이터(카페·외식업 평균 패턴) · 영업 09:00~22:00 1시간 단위 · 기준 시급 ${fmt(hmWage())}원`, P, P + 78);
+  g.font = F(800, 15);
+  const pill = HM_MODE_PILL[mode];
+  const pw = Math.ceil(g.measureText(pill).width) + 36, ph = 40;
+  const px = W - P - pw, py = P + 14;
+  hmRR(g, px, py, pw, ph, ph / 2); g.fillStyle = C.accent; g.fill();
+  g.fillStyle = C.accentOn; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(pill, px + pw / 2, py + ph / 2 + 1);
+
+  /* day header + corner label */
+  g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.fillStyle = C.muted; g.font = F(700, 11.5);
+  g.fillText('시간', gridX - 12, gridTop + dayH / 2 + 1);
+  HM_DAYS.forEach((dn, d) => {
+    const cx = gridX + d * (tileW + gap) + tileW / 2;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = d >= 5 ? C.accent : C.muted;
+    g.font = F(800, 15);
+    g.fillText(dn, cx, gridTop + dayH / 2 + 1);
+  });
+
+  /* tiles */
+  const top = D.cells.find(c => c.rev === D.maxRev);
+  HM_HOURS.forEach((h, hi) => {
+    const y = gridTop + dayH + hi * (tileH + gap);
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.fillStyle = C.muted; g.font = F(700, 13);
+    g.fillText(`${pad2(h)}:00`, gridX - 12, y + tileH / 2 + 0.5);
+    HM_DAYS.forEach((dn, d) => {
+      const c = D.grid[d][hi];
+      const lv = hmLevel(c, mode);
+      const x = gridX + d * (tileW + gap);
+      hmRR(g, x, y, tileW, tileH, radius); g.fillStyle = C.lv[lv - 1]; g.fill();
+      const val = hmValText(c, mode), unit = hmUnit(mode);
+      const vs = mode === 'eff' ? 20 : 23, us = 12.5;
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.font = F(800, vs); const vw = g.measureText(val).width;
+      g.font = F(700, us); const uw = g.measureText(unit).width;
+      const tx = x + (tileW - (vw + 2 + uw)) / 2;
+      g.fillStyle = C.lvi[lv - 1]; g.font = F(800, vs);
+      g.fillText(val, tx, y + tileH / 2 + 1);
+      g.font = F(700, us);
+      g.fillText(unit, tx + vw + 2, y + tileH / 2 + 3);
+      if (d === top.d && hi === top.hi) {
+        g.beginPath(); g.arc(x + tileW - 11, y + 11, 3.5, 0, Math.PI * 2);
+        g.fillStyle = C.accent; g.fill();
+      }
+      if (HM.sel && HM.sel.d === d && HM.sel.hi === hi) {
+        hmRR(g, x - 2.5, y - 2.5, tileW + 5, tileH + 5, radius + 2.5);
+        g.strokeStyle = C.accent; g.lineWidth = 4; g.stroke();
+      }
+    });
+  });
+
+  /* selected cell detail strip */
+  if (sel) {
+    const dx = P, dw = W - P * 2;
+    hmRR(g, dx, detTop, dw, detH, 16); g.fillStyle = C.bg2; g.fill();
+    hmRR(g, dx, detTop, dw, detH, 16); g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.ink; g.font = F(800, 22);
+    const name = `${HM_DAYS_FULL[sel.d]} ${pad2(sel.hour)}:00 – ${pad2(sel.hour + 1)}:00`;
+    g.fillText(name, dx + 20, detTop + 34);
+    const nw = g.measureText(name).width;
+    const badge = hmPeakKor(sel.peak);
+    g.font = F(800, 13);
+    const bw = Math.ceil(g.measureText(badge).width) + 22, bh = 26;
+    const bx = dx + 20 + nw + 12, by = detTop + 14;
+    hmRR(g, bx, by, bw, bh, bh / 2);
+    g.fillStyle = sel.peak === 'peak' ? C.accent : sel.peak === 'semi' ? C.lv[2] : C.line2; g.fill();
+    g.fillStyle = sel.peak === 'peak' ? C.accentOn : sel.peak === 'semi' ? C.lvi[2] : C.ink2;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(badge, bx + bw / 2, by + bh / 2 + 0.5);
+    const stats = [
+      ['예상 매출', `${sel.rev}만원`, '시간당'],
+      ['권장 알바', `${sel.staff}명`, '1시간 기준'],
+      ['시간당 인건비', hmCostMan(sel.cost), `${sel.staff}명 × ${fmt(hmWage())}원`],
+      ['인건비 효율', `${hmComma(sel.eff)}%`, `인건비율 ${(10000 / sel.eff).toFixed(1)}%`]
+    ];
+    const sbGap = 10, sbW = (dw - 40 - sbGap * 3) / 4, sbH = 60, sbY = detTop + 48;
+    stats.forEach((s, i) => {
+      const sx = dx + 20 + i * (sbW + sbGap);
+      hmRR(g, sx, sbY, sbW, sbH, 12); g.fillStyle = C.bg; g.fill();
+      hmRR(g, sx, sbY, sbW, sbH, 12); g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.muted; g.font = F(700, 11.5); g.fillText(s[0], sx + 12, sbY + 18);
+      g.fillStyle = C.ink; g.font = F(800, 20); g.fillText(s[1], sx + 12, sbY + 40);
+      g.fillStyle = C.muted; g.font = F(600, 10.5); g.fillText(s[2], sx + 12, sbY + 54);
+    });
+    const tips = hmTips(sel, D);
+    tips.forEach((t, i) => {
+      const ty = detTop + 134 + i * 23;
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = C.hot; g.font = F(800, 12);
+      g.fillText(i === 0 ? ((sel.peak !== 'peak' && sel.eff < 600 && sel.staff >= 2) ? '절감 팁' : '배치 팁') : '배치 팁', dx + 20, ty);
+      hmFitFont(g, t, dw - 40 - 58, 600, 13.5, 10);
+      g.fillStyle = C.ink2; g.fillText(t, dx + 20 + 54, ty);
+    });
+  }
+
+  /* legend (bottom-left) */
+  const L = hmLegendData(mode), lx = P, sy0 = footTop;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = C.ink; g.font = F(800, 15.5);
+  g.fillText(L.title, lx, sy0 + 14);
+  const ltw = g.measureText(L.title).width;
+  g.fillStyle = C.muted; g.font = F(600, 12);
+  g.fillText(L.sub, lx + ltw + 8, sy0 + 14);
+  for (let i = 0; i < 5; i++) {
+    const ry = sy0 + 28 + i * 26;
+    hmRR(g, lx, ry, 18, 18, 4); g.fillStyle = C.lv[i]; g.fill();
+    hmRR(g, lx, ry, 18, 18, 4); g.strokeStyle = C.line2; g.lineWidth = 1; g.stroke();
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = C.ink2; g.font = F(600, 13.5);
+    g.fillText(L.rows[i], lx + 26, ry + 9.5);
+  }
+
+  /* 3-line summary (bottom-right) */
+  const sx0 = P + 360, sw = W - P - sx0;
+  hmSummaryItems(mode, D).forEach((it, i) => {
+    const ty = sy0 + i * 54;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = C.hot; g.font = F(800, 16.5);
+    g.fillText(it.lab, sx0, ty + 16);
+    hmFitFont(g, it.val, sw, 600, 13.5, 10);
+    g.fillStyle = C.ink2; g.fillText(it.val, sx0, ty + 37);
+  });
+
+  /* note + watermark */
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = C.muted; g.font = F(600, 11.5);
+  g.fillText('※ 체험 데모용 샘플 데이터(카페·외식업 평균 패턴) · 실제 매출·근무표가 아닙니다.', P, noteY);
+  g.fillText('인건비 효율 = 시간당 예상 매출 ÷ (권장 인원 × 시급) × 100 · 주휴·4대보험 미포함 · 피크 = 최고 매출 시간대의 80% 이상', P, noteY + 18);
+  g.fillStyle = C.faint; g.font = F(800, 13.5); g.textAlign = 'right';
+  g.fillText('Made by 로켓 오피스', W - P, noteY + 4);
+  g.textAlign = 'left';
+  return canvas;
+}
+function hmDownload() {
+  const name = `rocket-payroll-heatmap-${HM.mode}.png`;
+  hmEnsureFonts(() => {
+    try {
+      const canvas = hmBuildCanvas();
+      const save = (url, revoke) => {
+        const a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); if (revoke) URL.revokeObjectURL(url); }, 1500);
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(blob => { if (blob) save(URL.createObjectURL(blob), true); else save(canvas.toDataURL('image/png'), false); }, 'image/png');
+      } else save(canvas.toDataURL('image/png'), false);
+      showToast('히트맵 이미지를 PNG로 저장했어요 · ' + name);
+    } catch (e) { showToast('이미지 저장을 지원하지 않는 브라우저예요'); }
+  });
+}
+function bindHeatmap() {
+  const modes = $('#hmModes');
+  if (modes) modes.addEventListener('click', ev => {
+    const b = ev.target.closest('.hm-mode'); if (!b || b.dataset.hmMode === HM.mode) return;
+    HM.mode = b.dataset.hmMode; renderHeatmap();
+  });
+  const board = $('#hmBoard');
+  if (board) {
+    board.addEventListener('click', ev => {
+      const t = ev.target.closest('.hm-tile'); if (!t) return;
+      hmSelect(Number(t.dataset.hd), Number(t.dataset.hh), true);
+    });
+    board.addEventListener('keydown', ev => {
+      const t = ev.target.closest('.hm-tile'); if (!t) return;
+      const d = Number(t.dataset.hd), hi = Number(t.dataset.hh);
+      let nd = d, nh = hi;
+      if (ev.key === 'ArrowRight') nd = Math.min(6, d + 1);
+      else if (ev.key === 'ArrowLeft') nd = Math.max(0, d - 1);
+      else if (ev.key === 'ArrowDown') nh = Math.min(HM_HOURS.length - 1, hi + 1);
+      else if (ev.key === 'ArrowUp') nh = Math.max(0, hi - 1);
+      else return;
+      ev.preventDefault();
+      const next = board.querySelector(`.hm-tile[data-hd="${nd}"][data-hh="${nh}"]`);
+      if (next) next.focus();
+    });
+  }
+  const det = $('#hmDetail');
+  if (det) det.addEventListener('click', ev => { if (ev.target.closest('#hmDetailClose')) { HM.sel = null; renderHeatmap(); } });
+  const sum = $('#hmSummary');
+  if (sum) sum.addEventListener('click', ev => {
+    const it = ev.target.closest('button.hm-sum-item[data-hd]'); if (!it) return;
+    hmSelect(Number(it.dataset.hd), Number(it.dataset.hh), false);
+  });
+  const png = $('#hmPngBtn');
+  if (png) png.addEventListener('click', hmDownload);
+}
+
 /* ---------- init ---------- */
 function init() {
   loadState();
@@ -2852,13 +3495,14 @@ function init() {
   $('#paydayInput').value = String(state.payday);
   $('#budgetInput').value = fmt(state.budget);
 
-  bindAlba(); bindSalary(); bindGlobal(); bindCalendar();
+  bindAlba(); bindSalary(); bindGlobal(); bindCalendar(); bindHeatmap();
   updateAlba(); updateSalary();
   applyMode(state.mode, { silent: true });
   setTab(state.activeTab);
   updateDash();
   renderCalendar();
   renderLedger();
+  renderHeatmap();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
